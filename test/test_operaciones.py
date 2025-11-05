@@ -1,43 +1,53 @@
 import pytest
-"""
-# sistema de login
-# usuarios
-# password
-# credenciales= correctas
-def login(usuario, password, usuario_correcto):
-    return usuario == usuario_correcto["nombre"] and password == usuario_correcto["password"]
+import Calculadora
 
-@pytest.mark.parametrize(
-    "usuario, password, esperado", [
-        ("peppito","123", False),
-        ("bray","123456", True),
-        ("","123", False)
-    ]
-)
-def test_login(usuario, password, esperado, usuario_correcto):
-    resultado = login(usuario, password, usuario_correcto)
-    assert resultado == esperado
-"""
-# sistema de envio de emails
-# destinatario      bray@gmail.com
 
-def enviar_email(destinatario):
-    if '@' not in destinatario:
-        return False
-    return True
 
-@pytest.fixture
-def email_send():
-    return enviar_email
+def test_sumar():
+    assert Calculadora.sumar(2,4) == 6
 
-# casos de prueba
-@pytest.mark.parametrize(
-    "correo, esperado", [
-        ("usuario@gmail.com", True),
-        ("empresa@empresa.com", True),
-        ("correo_invalido", False)
-    ]
-)
-def test_envio_de_email(correo, esperado, email_send):
-    resultado  = email_send(correo)
-    assert resultado == esperado
+
+def test_division_por_cero():
+    with pytest.raises(ValueError):
+        Calculadora.dividir(10,0)
+
+
+@pytest.mark.parametrize("a,b,esperado",[
+    (2,5,7), # numeros positivos
+    (-4,-2,-6), #numeros negativos
+    (0,0,0) # numeros ceros
+])
+
+def test_sumar_varios(a,b,esperado):
+    assert Calculadora.sumar(a,b) == esperado
+
+
+def test_restar_com_fixture(numeros):
+    a,b = numeros
+    assert Calculadora.restar(a,b) == 0 
+
+def test_sumar_com_fixture(numeros):
+    a,b = numeros
+    assert Calculadora.sumar(a,b) == 10 
+
+@pytest.mark.listo
+
+def test_sumar_listo():
+    assert Calculadora.sumar(1,3) == 4
+
+
+def test_estructura_dicc():
+    data={"nombre":"Luisa","edad":34}
+    assert "nombre" in data
+    assert "edad" in data
+
+
+    assert isinstance (data["nombre"], str)
+    assert isinstance (data["edad"], int)
+
+def test_estructura_lista():
+
+    items= [{"id":1,"id":2}]
+    
+    assert all("id" in item    for item in items)
+    
